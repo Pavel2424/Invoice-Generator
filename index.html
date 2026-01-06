@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invoice Generator</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>🧾 Invoice Generator</header>
+
+    <div class="container" id="invoice">
+      <!-- LOGO UPLOAD -->
+      <label
+        for="logoInput"
+        style="
+          display: block;
+          margin-bottom: 8px;
+          cursor: pointer;
+          font-weight: bold;
+        "
+      >
+        Your Company Logo
+      </label>
+      <input
+        type="file"
+        id="logoInput"
+        accept="image/*"
+        onchange="uploadLogo(event)"
+        style="cursor: pointer"
+      />
+      <img
+        id="logo"
+        src=""
+        alt="Company Logo"
+        style="display: none; max-width: 150px; margin-top: 10px"
+      />
+
+      <!-- CURRENCY -->
+      <div class="controls">
+        <select onchange="setCurrency(this.value)">
+          <option value="$">$ USD</option>
+          <option value="€">€ EUR</option>
+          <option value="£">£ GBP</option>
+          <option value="₹">₹ INR</option>
+        </select>
+      </div>
+
+      <!-- HEADER -->
+      <div class="top">
+        <div>
+          <h3>Your Business</h3>
+          <input placeholder="Business Name" />
+          <textarea rows="3" placeholder="Business Address"></textarea>
+        </div>
+
+        <div>
+          <h3>Client</h3>
+          <input placeholder="Client Name" />
+          <textarea rows="3" placeholder="Client Address"></textarea>
+          <strong>Invoice #:</strong> <span id="invoiceNo"></span><br />
+          <strong>Date:</strong> <span id="date"></span>
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <table>
+        <thead>
+          <tr>
+            <th>Description</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="items"></tbody>
+      </table>
+
+      <button class="add" onclick="addRow()">+ Add Item</button>
+
+      <!-- TOTALS -->
+      <div class="totals">
+        <div><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+        <div><span>Tax (10%)</span><span id="tax">$0.00</span></div>
+        <div><strong>Total</strong><strong id="total">$0.00</strong></div>
+      </div>
+
+      <!-- PRINT -->
+      <div class="controls">
+        <button class="print" onclick="window.print()">
+          Download / Print PDF
+        </button>
+      </div>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>
